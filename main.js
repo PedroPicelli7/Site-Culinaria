@@ -20,11 +20,12 @@ video.onloadedmetadata = function() {
 
     // Função auxiliar para animar o vídeo suavemente até um segundo específico
     function animarVideoAte(tempoAlvo) {
-        gsap.to(video, {
-            currentTime: tempoAlvo,
-            duration: 1.5, // Tempo em segundos que a transição vai durar (suave)
-            ease: "power2.out" // Efeito de desaceleração suave no final
-        });
+    gsap.to(video, {
+        currentTime: tempoAlvo,
+        duration: 2.0, // Aumentamos para 2 segundos para a transição ser mais gradual
+        ease: "power1.inOut", // Começa devagar, acelera no meio e para suavemente
+        overwrite: "auto" // Garante que scrolls rápidos não entrem em conflito
+    });
     }
 
     // Gatilho para a Segunda Seção (Cozinhando os Ingredientes)
